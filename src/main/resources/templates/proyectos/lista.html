@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestión de Proyectos</title>
+    <link rel="stylesheet" th:href="@{/css/proyectos-lista.css}">
+</head>
+<body>
+    <header>
+        <h1>Gestión de Proyectos</h1>
+        <nav>
+            <a th:href="@{/}">🏠 Inicio</a>
+            <a th:href="@{/empleados}">👩‍💼 Empleados</a>
+            <a th:href="@{/proyectos/nuevo}" class="btn">➕ Nuevo Proyecto</a>
+            <a th:href="@{/proyectos/reporte}" class="btn-secondary">📊 Ver Reporte Combinado</a>
+        </nav>
+    </header>
+
+    <main>
+        <div th:if="${errorMessage}" class="error">
+            <p th:text="${errorMessage}"></p>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Descripción</th>
+                    <th>Estado</th>
+                    <th>Empleado Asignado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="proyecto : ${proyectos}">
+                    <td th:text="${proyecto.nombre}"></td>
+                    <td th:text="${proyecto.descripcion}"></td>
+                    <td th:text="${proyecto.estado}"></td>
+                    <td th:text="${proyecto.empleadoId}"></td>
+                    <td>
+                        <a th:href="@{'/proyectos/editar/' + ${proyecto.id}}" class="btn edit">✏️ Editar</a>
+                        <a th:href="@{'/proyectos/eliminar/' + ${proyecto.id}}" class="btn delete" 
+                           onclick="return confirm('¿Seguro que deseas eliminar este proyecto?');">🗑️ Eliminar</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </main>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${proyecto.id != null} ? 'Editar Proyecto' : 'Nuevo Proyecto'"></title>
+    <link rel="stylesheet" th:href="@{/css/proyecto-formulario.css}">
+</head>
+<body>
+    <header>
+        <h1 th:text="${proyecto.id != null} ? 'Editar Proyecto' : 'Nuevo Proyecto'"></h1>
+        <nav>
+            <a th:href="@{/proyectos}">⬅️ Volver</a>
+        </nav>
+    </header>
+
+    <main>
+        <form th:action="@{/proyectos/guardar}" method="post" th:object="${proyecto}">
+            <input type="hidden" th:field="*{id}">
+
+            <label>Nombre:</label>
+            <input type="text" th:field="*{nombre}" required>
+
+            <label>Descripción:</label>
+            <textarea th:field="*{descripcion}" required></textarea>
+
+            <label>Estado:</label>
+            <select th:field="*{estado}">
+                <option value="En curso">En curso</option>
+                <option value="Completado">Completado</option>
+                <option value="Pendiente">Pendiente</option>
+            </select>
+
+            <label>Empleado Asignado:</label>
+            <select th:field="*{empleadoId}" required>
+                <option value="">-- Selecciona un empleado --</option>
+                <option th:each="emp : ${empleados}"
+                        th:value="${emp.id}"
+                        th:text="${emp.nombre + ' (' + emp.cargo + ')'}"></option>
+            </select>
+
+            <button type="submit">💾 Guardar</button>
+        </form>
+    </main>
+</body>
+</html>

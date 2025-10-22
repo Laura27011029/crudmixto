@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Reporte de Proyectos y Empleados</title>
+    <link rel="stylesheet" th:href="@{/css/empleados.css}">
+</head>
+<body>
+<div class="container">
+    <h1>📊 Reporte combinado: Empleados y Proyectos</h1>
+
+    <div class="actions">
+        <a th:href="@{/}" class="btn-secondary">🏠 Volver al inicio</a>
+        <a th:href="@{/proyectos}" class="btn-primary">📋 Ver lista de proyectos</a>
+    </div>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID Proyecto</th>
+            <th>Nombre del Proyecto</th>
+            <th>Empleado Asignado</th>
+            <th>Cargo</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="proyecto : ${proyectos}">
+            <td th:text="${proyecto.id}"></td>
+            <td th:text="${proyecto.nombre}"></td>
+            <td>
+                <span th:each="empleado : ${empleados}"
+                      th:if="${empleado.id} == ${proyecto.empleadoId}"
+                      th:text="${empleado.nombre}"></span>
+            </td>
+            <td>
+                <span th:each="empleado : ${empleados}"
+                      th:if="${empleado.id} == ${proyecto.empleadoId}"
+                      th:text="${empleado.cargo}"></span>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

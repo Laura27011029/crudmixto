@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Proyectos del Empleado</title>
+    <link rel="stylesheet" th:href="@{/css/proyecto-por-empleado.css}">
+</head>
+<body>
+    <header>
+        <h1 th:text="'Proyectos de ' + ${empleado.nombre}"></h1>
+        <nav>
+            <a th:href="@{/empleados}">⬅️ Volver a Empleados</a>
+        </nav>
+    </header>
+
+    <main>
+        <table>
+            <thead>
+                <tr>
+                    <th>Proyecto</th>
+                    <th>Descripción</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="proyecto : ${proyectos}">
+                    <td th:text="${proyecto.nombre}"></td>
+                    <td th:text="${proyecto.descripcion}"></td>
+                    <td th:text="${proyecto.estado}"></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div th:if="${#lists.isEmpty(proyectos)}">
+            <p>⚠️ Este empleado no tiene proyectos asignados aún.</p>
+        </div>
+    </main>
+</body>
+</html>

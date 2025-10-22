@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel Principal - Empresa</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <h1>GestPro Manager</h1>
+        <h1>💼 Sistema de Gestión Empresarial</h1>
+        <p class="subtitle">Selecciona una sección para comenzar</p>
+
+        <div class="cards">
+            <a href="/empleados" class="card">
+                <div class="icon">👩‍💼</div>
+                <h2>Empleados</h2>
+                <p>Gestión de empleados, cargos y salarios.</p>
+            </a>
+
+            <a href="/proyectos" class="card">
+                <div class="icon">📁</div>
+                <h2>Proyectos</h2>
+                <p>Control y seguimiento de proyectos asignados.</p>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

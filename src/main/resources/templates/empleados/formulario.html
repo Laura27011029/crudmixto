@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${empleado.id != null ? 'Editar Empleado' : 'Nuevo Empleado'}"></title>
+    <link rel="stylesheet" th:href="@{/css/empleados.css}">
+</head>
+<body>
+<div class="container">
+    <h1 th:text="${empleado.id != null ? '✏️ Editar Empleado' : '➕ Nuevo Empleado'}"></h1>
+
+    <form th:action="@{/empleados/guardar}" th:object="${empleado}" method="post">
+        <input type="hidden" th:field="*{id}">
+
+        <label>Nombre</label>
+        <input type="text" th:field="*{nombre}" required>
+
+        <label>Cargo</label>
+        <input type="text" th:field="*{cargo}" required>
+
+        <label>Salario</label>
+        <input type="number" step="0.01" th:field="*{salario}" required>
+
+        <label>Email</label>
+        <input type="email" th:field="*{email}" required>
+
+        <div class="buttons">
+            <button type="submit" class="btn-primary">💾 Guardar</button>
+            <a href="/empleados" class="btn-secondary">⬅️ Volver</a>
+        </div>
+    </form>
+</div>
+</body>
+</html>
